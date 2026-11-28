@@ -5,8 +5,71 @@ def evaluate_connect_four(game, state, max_player):
     """Use Connect Four features to return a finite score between -1000 and 1000."""
     # state.board contains six rows of seven cells (None, 0 or 1).
     # Each line in game.lines is a tuple of four (row, column) coordinates.
-    raise NotImplementedError("Implement the Connect Four evaluator.")
 
+    # Two features I will consider (all on same line & next to each other) (diagonal - horsizontal - vertical):
+    #   - three discs taken by same player and an empty PLAYABLE disc   (threat)        --> P
+    #   - three discs taken by same player and an empty UNPLAYABLE disc (future threat) --> UNP
+    #     (means it needs support)
+    
+    
+    # Evaluate is calculated from max player point of view
+    # E = w1(P_max - P_opp) + w2(UNP_max - UNP_opp)
+    
+    # P_max: playable threat by max player
+    # P_opp: playable threat by opponent
+    # UNP_max: unplayable threats by max player
+    # UNP_opp: unplayable threats by opponent
+    # w1, w2: weights (w1 > w2) (let w1 = 10, w2 = 1)
+    
+    P_max = 0
+    P_opp = 0
+    UNP_max = 0
+    UNP_opp = 0
+    w1 = 10
+    w2 = 1
+    opponent = 1 - max_player
+    
+    # loop on all lines in current state
+    for line in game.lines:
+
+        cells = [state.board[row][col] for row, col in line] # get line
+
+        # Check for threats belonging to MAX and opponent
+        for player in (max_player, opponent):
+
+            # three discs taken by same player and an empty disc (PLAYABLE or UNPLAYABLE)
+            if cells.count(player) == 3 and cells.count(None) == 1:
+            # if player = 0, it counts number of zeros and number of none (same thing if player = 1)
+
+                # get coords of empty cell (row, col)
+                empty_index = cells.index(None)
+                row, col = line[empty_index]
+
+                # check if empty cell is PLAYABLE or not
+                # We can only play when there is support and that is two cases:
+                #   - we are at bottom (row = 5)
+                #   - below empty disc there is support --> board[row+1][column] != None
+                #     (row+1) means row below empty disc
+                playable = (
+                    row == game.rows - 1
+                    or state.board[row + 1][col] is not None
+                )
+
+                # update equation variables
+                if player == max_player:
+                    if playable:
+                        P_max += 1
+                    else:
+                        UNP_max += 1
+
+                else:
+                    if playable:
+                        P_opp += 1
+                    else:
+                        UNP_opp += 1
+                        
+    E = w1*(P_max - P_opp) + w2*(UNP_max - UNP_opp)
+    return E
 
 def evaluate_chomp(game, state, max_player):
     """Use the bar shape and side to move to score Chomp."""
