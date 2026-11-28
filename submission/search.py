@@ -322,5 +322,3 @@ def solve_chomp_endgame(game, state, max_player=0):
     DP_list = {}
 
     return _solve_chomp_endgame(game, state, max_player, DP_list)
-
-# uv run --locked app.py check --case chomp-endgame
