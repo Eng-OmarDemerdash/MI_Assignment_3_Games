@@ -1,3 +1,1 @@
-"""Enter one or two member records using the app or the literal list below."""
-
-MEMBERS = []  # Example: [{"name": "Full Name", "id": "123456"}]
+MEMBERS = [{'name': 'Omar Mahmoud', 'id': '1220134'}, {'name': 'Seifeldin Mohamed', 'id': '1220325'}]
