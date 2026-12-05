@@ -269,6 +269,11 @@ def max_value_chomp(game, state, max_player, DP_list):
         if child_value > v:
             best_action = action
         v = max(v, child_value)
+        
+        # highest possible utility for MAX = +1000
+        # if v = +1000, then stop and return
+        if v == 1000:
+            break
 
     return (v, best_action)
 
@@ -285,6 +290,11 @@ def min_value_chomp(game, state, max_player, DP_list):
         if child_value < v:
             best_action = action
         v = min(v, child_value)
+        
+        # lowest possible utility for MIN = -1000
+        # if v = -1000, then stop and return
+        if v == -1000:
+            break
 
     return (v, best_action)
 
@@ -297,7 +307,7 @@ def _solve_chomp_endgame(game, state, max_player, DP_list):
     # DP (memory part)
     # this is done so that we check if a certian state of chomp have been solved before or not
     # if yes return its solution directly (DO NOT RESOLVE SAME STATE AGAIN)
-    key = (state.board, state.turn, max_player)
+    key = state
     if key in DP_list:
         return DP_list[key]
     
